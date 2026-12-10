@@ -84,18 +84,33 @@
         </div>
       </div>
 
-      <div class="gallery-strip" data-gallery>
-        <div class="gallery-track" data-gallery-track>
+      <div class="wrap">
+        <div class="carousel" data-carousel data-label-go="<%= t('gallery.go_to') %>" data-label-status="<%= t('gallery.status') %>">
+          <div class="carousel-track" data-carousel-track tabindex="0" role="group" aria-roledescription="carousel" aria-label="<%= t('gallery.heading') %>">
 <% for (let i = 1; i <= 6; i++) { -%>
-          <button class="shot" type="button" data-shot data-index="<%= i - 1 %>" data-full="/images/Screenshot_<%= i %>.webp" aria-label="<%= t('gallery.open') %>: <%= t('gallery.alt_' + i) %>">
-            <picture>
-              <source srcset="/images/Screenshot_<%= i %>.webp" type="image/webp" />
-              <img src="/images/Screenshot_<%= i %>.png" alt="<%= t('gallery.alt_' + i) %>" width="1080" height="2424" loading="lazy" decoding="async" />
-            </picture>
-          </button>
+            <div class="carousel-slide<%= i === 1 ? ' is-current' : '' %>" data-slide role="group" aria-roledescription="slide" aria-label="<%= i %> / 6">
+              <button class="shot" type="button" data-shot data-index="<%= i - 1 %>" data-full="/images/Screenshot_<%= i %>.webp" aria-label="<%= t('gallery.open') %>: <%= t('gallery.alt_' + i) %>">
+                <picture>
+                  <source srcset="/images/Screenshot_<%= i %>.webp" type="image/webp" />
+                  <img src="/images/Screenshot_<%= i %>.png" alt="<%= t('gallery.alt_' + i) %>" width="1080" height="2424" loading="lazy" decoding="async" />
+                </picture>
+              </button>
+            </div>
 <% } -%>
+          </div>
+
+          <div class="carousel-controls">
+            <button class="carousel-btn" type="button" data-carousel-prev aria-label="<%= t('a11y.previous') %>" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m14.5 5-7 7 7 7" /></svg>
+            </button>
+            <div class="carousel-dots" data-carousel-dots></div>
+            <button class="carousel-btn" type="button" data-carousel-next aria-label="<%= t('a11y.next') %>">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9.5 5 7 7-7 7" /></svg>
+            </button>
+          </div>
+
+          <p class="sr-only" aria-live="polite" data-carousel-status></p>
         </div>
-        <p class="gallery-hint"><%= t('gallery.hint') %></p>
       </div>
     </section>
 

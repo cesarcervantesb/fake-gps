@@ -30,7 +30,9 @@
     "alt_3": "Saved locations screen with favorites, recommended places and visibility options.",
     "alt_4": "About screen with the app icon, version and support links.",
     "alt_5": "Marker animation settings and app preferences.",
-    "alt_6": "Preferences and options to import and export favorite locations."
+    "alt_6": "Preferences and options to import and export favorite locations.",
+    "go_to": "Go to screenshot",
+    "status": "Screenshot {current} of {total}"
   },
   "privacy": {
     "heading": "Privacy Notice",

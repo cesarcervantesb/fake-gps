@@ -81,4 +81,4 @@ dominio (`/app-ads.txt`, `/sellers.json`, `/.well-known/assetlinks.json`) sale d
 - Las imágenes se conservan en `public/images` (icono y capturas). Los iconos de features son
   SVG propios y el badge de Google Play es el asset oficial de `public/images`.
 - Todo el movimiento respeta `prefers-reduced-motion`.
-- La galería usa `<dialog>` nativo para el lightbox (sin librerías).
+- La galería es un carrusel con scroll-snap nativo, flechas, puntos y lightbox en `<dialog>` (sin librerías).

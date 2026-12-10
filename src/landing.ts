@@ -34,6 +34,100 @@ function initReveal(): void {
   for (const item of items) observer.observe(item);
 }
 
+function initCarousel(): void {
+  const root = document.querySelector<HTMLElement>("[data-carousel]");
+  const track = root?.querySelector<HTMLElement>("[data-carousel-track]");
+  const dotsHost = root?.querySelector<HTMLElement>("[data-carousel-dots]");
+  const prev = root?.querySelector<HTMLButtonElement>("[data-carousel-prev]");
+  const next = root?.querySelector<HTMLButtonElement>("[data-carousel-next]");
+  const status = root?.querySelector<HTMLElement>("[data-carousel-status]");
+  const slides = Array.from(root?.querySelectorAll<HTMLElement>("[data-slide]") ?? []);
+
+  if (!root || !track || !dotsHost || !prev || !next || slides.length === 0) return;
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const goToLabel = root.dataset.labelGo ?? "Go to screenshot";
+  const statusTemplate = root.dataset.labelStatus ?? "{current} / {total}";
+
+  let current = 0;
+  let frame = 0;
+
+  const step = (): number => {
+    const style = window.getComputedStyle(track);
+    const gap = Number.parseFloat(style.columnGap) || Number.parseFloat(style.gap) || 0;
+    return slides[0].getBoundingClientRect().width + gap;
+  };
+
+  const goTo = (position: number): void => {
+    const target = Math.max(0, Math.min(position, slides.length - 1));
+    track.scrollTo({
+      left: target * step(),
+      behavior: reduceMotion.matches ? "auto" : "smooth",
+    });
+  };
+
+  const dots = slides.map((_, index) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "carousel-dot";
+    dot.setAttribute("aria-label", `${goToLabel} ${index + 1}`);
+    dot.addEventListener("click", () => goTo(index));
+    dotsHost.append(dot);
+    return dot;
+  });
+
+  const sync = (): void => {
+    const size = step();
+    const position = size > 0 ? Math.round(track.scrollLeft / size) : 0;
+    current = Math.max(0, Math.min(position, slides.length - 1));
+
+    slides.forEach((slide, index) => {
+      slide.classList.toggle("is-current", index === current);
+    });
+
+    dots.forEach((dot, index) => {
+      const active = index === current;
+      dot.classList.toggle("is-current", active);
+      dot.setAttribute("aria-current", active ? "true" : "false");
+    });
+
+    prev.disabled = current === 0;
+    next.disabled = current === slides.length - 1;
+
+    if (status) {
+      status.textContent = statusTemplate
+        .replace("{current}", String(current + 1))
+        .replace("{total}", String(slides.length));
+    }
+  };
+
+  const requestSync = (): void => {
+    if (frame) return;
+    frame = window.requestAnimationFrame(() => {
+      frame = 0;
+      sync();
+    });
+  };
+
+  track.addEventListener("scroll", requestSync, { passive: true });
+  window.addEventListener("resize", requestSync);
+
+  prev.addEventListener("click", () => goTo(current - 1));
+  next.addEventListener("click", () => goTo(current + 1));
+
+  track.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      goTo(current + 1);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      goTo(current - 1);
+    }
+  });
+
+  sync();
+}
+
 function initLightbox(): void {
   const dialog = document.querySelector<HTMLDialogElement>("[data-lightbox]");
   const inner = dialog?.querySelector<HTMLElement>("[data-lightbox-inner]");
@@ -103,4 +197,5 @@ function initLightbox(): void {
 initHeader();
 initLanguageSwitch();
 initReveal();
+initCarousel();
 initLightbox();
