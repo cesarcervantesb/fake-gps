@@ -11,7 +11,6 @@
   <main id="main">
     <section class="hero">
       <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-grid-lines" aria-hidden="true"></div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <h1 class="hero-title"><%= t('hero.title') %></h1>
@@ -85,7 +84,7 @@
       </div>
 
       <div class="wrap">
-        <div class="carousel" data-carousel data-label-go="<%= t('gallery.go_to') %>" data-label-status="<%= t('gallery.status') %>">
+        <div class="carousel" data-carousel data-interval="2000" data-label-go="<%= t('gallery.go_to') %>" data-label-status="<%= t('gallery.status') %>" data-label-play="<%= t('gallery.play') %>" data-label-pause="<%= t('gallery.pause') %>">
           <div class="carousel-track" data-carousel-track tabindex="0" role="group" aria-roledescription="carousel" aria-label="<%= t('gallery.heading') %>">
 <% for (let i = 1; i <= 6; i++) { -%>
             <div class="carousel-slide<%= i === 1 ? ' is-current' : '' %>" data-slide role="group" aria-roledescription="slide" aria-label="<%= i %> / 6">
@@ -103,7 +102,15 @@
             <button class="carousel-btn" type="button" data-carousel-prev aria-label="<%= t('a11y.previous') %>" disabled>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m14.5 5-7 7 7 7" /></svg>
             </button>
-            <div class="carousel-dots" data-carousel-dots></div>
+
+            <div class="carousel-center">
+              <div class="carousel-dots" data-carousel-dots></div>
+              <button class="carousel-toggle" type="button" data-carousel-toggle data-state="playing" aria-label="<%= t('gallery.pause') %>">
+                <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6.8" y="5" width="3.4" height="14" rx="1.2" /><rect x="13.8" y="5" width="3.4" height="14" rx="1.2" /></svg>
+                <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.6 5.3v13.4c0 .8.9 1.3 1.6.9l10.1-6.7c.6-.4.6-1.3 0-1.7L10.2 4.4c-.7-.5-1.6 0-1.6.9Z" /></svg>
+              </button>
+            </div>
+
             <button class="carousel-btn" type="button" data-carousel-next aria-label="<%= t('a11y.next') %>">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9.5 5 7 7-7 7" /></svg>
             </button>

@@ -32,7 +32,9 @@
     "alt_5": "Marker animation settings and app preferences.",
     "alt_6": "Preferences and options to import and export favorite locations.",
     "go_to": "Go to screenshot",
-    "status": "Screenshot {current} of {total}"
+    "status": "Screenshot {current} of {total}",
+    "pause": "Pause the automatic carousel",
+    "play": "Resume the automatic carousel"
   },
   "privacy": {
     "heading": "Privacy Notice",

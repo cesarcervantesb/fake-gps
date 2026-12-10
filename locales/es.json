@@ -32,7 +32,9 @@
     "alt_5": "Ajustes de animaciones del marcador y preferencias de la app.",
     "alt_6": "Ajustes de preferencias y opciones para importar y exportar ubicaciones favoritas.",
     "go_to": "Ir a la captura",
-    "status": "Captura {current} de {total}"
+    "status": "Captura {current} de {total}",
+    "pause": "Pausar el carrusel automático",
+    "play": "Reanudar el carrusel automático"
   },
   "privacy": {
     "heading": "Aviso de Privacidad",

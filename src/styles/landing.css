@@ -23,18 +23,6 @@
   pointer-events: none;
 }
 
-.hero-grid-lines {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(75% 65% at 55% 35%, #000 15%, transparent 78%);
-  pointer-events: none;
-}
-
 .hero-inner {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
@@ -314,13 +302,57 @@
 .carousel-dots {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 0;
+}
+
+.carousel-center {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.carousel-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--brand-600);
+  cursor: pointer;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.carousel-toggle:hover {
+  background: var(--surface-2);
+  border-color: var(--brand-300);
+  color: var(--brand);
+}
+
+.carousel-toggle svg {
+  width: 14px;
+  height: 14px;
+}
+
+.carousel-toggle .icon-play {
+  display: none;
+}
+
+.carousel-toggle[data-state="paused"] .icon-play {
+  display: block;
+}
+
+.carousel-toggle[data-state="paused"] .icon-pause {
+  display: none;
 }
 
 .carousel-dot {
   position: relative;
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   padding: 0;
   border: 0;
   background: none;
@@ -378,6 +410,10 @@
   }
 
   .carousel-dots {
+    pointer-events: auto;
+  }
+
+  .carousel-center {
     position: absolute;
     bottom: 2px;
     left: 50%;
@@ -529,6 +565,19 @@
     text-align: left;
   }
 
+  .carousel-controls {
+    gap: 10px;
+  }
+
+  .carousel-center {
+    gap: 6px;
+  }
+
+  .carousel-toggle {
+    width: 30px;
+    height: 30px;
+  }
+
   .lightbox-btn {
     width: 44px;
     height: 44px;
@@ -550,5 +599,19 @@
 
   .lightbox-image {
     max-height: calc(100dvh - 130px);
+  }
+}
+
+@media (max-width: 380px) {
+  .carousel-controls {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: 10px;
+  }
+
+  .carousel-center {
+    flex-basis: 100%;
+    order: 3;
+    justify-content: center;
   }
 }

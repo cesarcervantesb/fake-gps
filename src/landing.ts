@@ -40,6 +40,7 @@ function initCarousel(): void {
   const dotsHost = root?.querySelector<HTMLElement>("[data-carousel-dots]");
   const prev = root?.querySelector<HTMLButtonElement>("[data-carousel-prev]");
   const next = root?.querySelector<HTMLButtonElement>("[data-carousel-next]");
+  const toggle = root?.querySelector<HTMLButtonElement>("[data-carousel-toggle]");
   const status = root?.querySelector<HTMLElement>("[data-carousel-status]");
   const slides = Array.from(root?.querySelectorAll<HTMLElement>("[data-slide]") ?? []);
 
@@ -48,22 +49,25 @@ function initCarousel(): void {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const goToLabel = root.dataset.labelGo ?? "Go to screenshot";
   const statusTemplate = root.dataset.labelStatus ?? "{current} / {total}";
+  const playLabel = root.dataset.labelPlay ?? "Play";
+  const pauseLabel = root.dataset.labelPause ?? "Pause";
+  const interval = Number(root.dataset.interval) || 2000;
+  const startIndex = Math.min(1, slides.length - 1);
+  const lastIndex = slides.length - 1;
 
-  let current = 0;
+  let current = startIndex;
   let frame = 0;
+  let animation = 0;
+  let timer = 0;
+  let userPaused = reduceMotion.matches;
+  let hovering = false;
+  let focused = false;
+  let inView = false;
 
   const step = (): number => {
     const style = window.getComputedStyle(track);
     const gap = Number.parseFloat(style.columnGap) || Number.parseFloat(style.gap) || 0;
     return slides[0].getBoundingClientRect().width + gap;
-  };
-
-  const goTo = (position: number): void => {
-    const target = Math.max(0, Math.min(position, slides.length - 1));
-    track.scrollTo({
-      left: target * step(),
-      behavior: reduceMotion.matches ? "auto" : "smooth",
-    });
   };
 
   const dots = slides.map((_, index) => {
@@ -76,29 +80,109 @@ function initCarousel(): void {
     return dot;
   });
 
-  const sync = (): void => {
-    const size = step();
-    const position = size > 0 ? Math.round(track.scrollLeft / size) : 0;
-    current = Math.max(0, Math.min(position, slides.length - 1));
+  const applyCurrent = (index: number): void => {
+    current = Math.max(0, Math.min(index, lastIndex));
 
-    slides.forEach((slide, index) => {
-      slide.classList.toggle("is-current", index === current);
+    slides.forEach((slide, position) => {
+      slide.classList.toggle("is-current", position === current);
     });
 
-    dots.forEach((dot, index) => {
-      const active = index === current;
+    dots.forEach((dot, position) => {
+      const active = position === current;
       dot.classList.toggle("is-current", active);
       dot.setAttribute("aria-current", active ? "true" : "false");
     });
 
     prev.disabled = current === 0;
-    next.disabled = current === slides.length - 1;
+    next.disabled = current === lastIndex;
+  };
 
-    if (status) {
-      status.textContent = statusTemplate
-        .replace("{current}", String(current + 1))
-        .replace("{total}", String(slides.length));
+  const announce = (position: number): void => {
+    if (!status) return;
+    status.textContent = statusTemplate
+      .replace("{current}", String(position + 1))
+      .replace("{total}", String(slides.length));
+  };
+
+  const stopAnimation = (): void => {
+    if (animation) {
+      window.cancelAnimationFrame(animation);
+      animation = 0;
     }
+    if (track.style.scrollSnapType) track.style.scrollSnapType = "";
+  };
+
+  const scrollToPosition = (target: number): void => {
+    const left = target * step();
+    stopAnimation();
+    applyCurrent(target);
+
+    if (reduceMotion.matches) {
+      track.scrollLeft = left;
+      return;
+    }
+
+    const start = track.scrollLeft;
+    const delta = left - start;
+    if (Math.abs(delta) < 1) return;
+
+    const duration = Math.min(520, 280 + Math.abs(delta) * 0.25);
+    const startedAt = performance.now();
+    track.style.scrollSnapType = "none";
+
+    const tick = (now: number): void => {
+      const progress = Math.min(1, (now - startedAt) / duration);
+      track.scrollLeft = start + delta * (1 - Math.pow(1 - progress, 3));
+
+      if (progress < 1) {
+        animation = window.requestAnimationFrame(tick);
+      } else {
+        animation = 0;
+        track.scrollLeft = left;
+        track.style.scrollSnapType = "";
+      }
+    };
+
+    animation = window.requestAnimationFrame(tick);
+  };
+
+  const align = (): void => {
+    if (step() <= 0) return;
+    stopAnimation();
+    track.scrollLeft = current * step();
+  };
+
+  const goTo = (position: number, shouldAnnounce = true): void => {
+    const target = Math.max(0, Math.min(position, lastIndex));
+    scrollToPosition(target);
+    if (shouldAnnounce) announce(target);
+    schedule();
+  };
+
+  const shouldRun = (): boolean =>
+    !userPaused && inView && !hovering && !focused && !document.hidden && slides.length > 1;
+
+  const clearTimer = (): void => {
+    if (!timer) return;
+    window.clearTimeout(timer);
+    timer = 0;
+  };
+
+  const schedule = (): void => {
+    clearTimer();
+    if (!shouldRun()) return;
+
+    timer = window.setTimeout(() => {
+      timer = 0;
+      goTo(current >= lastIndex ? startIndex : current + 1, false);
+    }, interval);
+  };
+
+  const sync = (): void => {
+    if (animation) return;
+    const size = step();
+    if (size <= 0) return;
+    applyCurrent(Math.round(track.scrollLeft / size));
   };
 
   const requestSync = (): void => {
@@ -109,8 +193,28 @@ function initCarousel(): void {
     });
   };
 
+  const setPaused = (paused: boolean): void => {
+    userPaused = paused;
+    if (toggle) {
+      toggle.dataset.state = paused ? "paused" : "playing";
+      toggle.setAttribute("aria-label", paused ? playLabel : pauseLabel);
+    }
+    schedule();
+  };
+
   track.addEventListener("scroll", requestSync, { passive: true });
-  window.addEventListener("resize", requestSync);
+  window.addEventListener("resize", () => {
+    align();
+    requestSync();
+  });
+  window.addEventListener("load", () => {
+    align();
+    requestSync();
+  });
+
+  for (const type of ["pointerdown", "wheel", "touchstart"] as const) {
+    track.addEventListener(type, stopAnimation, { passive: true });
+  }
 
   prev.addEventListener("click", () => goTo(current - 1));
   next.addEventListener("click", () => goTo(current + 1));
@@ -125,7 +229,49 @@ function initCarousel(): void {
     }
   });
 
-  sync();
+  toggle?.addEventListener("click", () => setPaused(!userPaused));
+
+  root.addEventListener("pointerenter", () => {
+    hovering = true;
+    schedule();
+  });
+  root.addEventListener("pointerleave", () => {
+    hovering = false;
+    schedule();
+  });
+  root.addEventListener("focusin", () => {
+    focused = true;
+    schedule();
+  });
+  root.addEventListener("focusout", () => {
+    window.setTimeout(() => {
+      focused = root.contains(document.activeElement);
+      schedule();
+    }, 0);
+  });
+
+  document.addEventListener("visibilitychange", schedule);
+
+  reduceMotion.addEventListener("change", (event) => {
+    if (event.matches) setPaused(true);
+  });
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        inView = entries.some((entry) => entry.isIntersecting);
+        schedule();
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(root);
+  } else {
+    inView = true;
+  }
+
+  applyCurrent(startIndex);
+  align();
+  setPaused(userPaused);
 }
 
 function initLightbox(): void {
