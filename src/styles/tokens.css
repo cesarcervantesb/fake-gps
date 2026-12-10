@@ -1,0 +1,39 @@
+:root {
+  color-scheme: light;
+
+  --brand-900: #241a56;
+  --brand-800: #2e2069;
+  --brand: #3b2a82;
+  --brand-600: #5e45b5;
+  --brand-300: #b9a8ea;
+
+  --accent: #e94e77;
+  --accent-strong: #c4325c;
+
+  --surface: #f7f5fb;
+  --surface-2: #efebf9;
+  --card: #ffffff;
+  --text: #171326;
+  --text-soft: #2b2640;
+  --muted: #5b5570;
+  --border: #e4ddf3;
+  --ring: #7c5cd6;
+
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  --shadow-sm: 0 1px 2px rgba(23, 19, 38, 0.06), 0 4px 12px -6px rgba(23, 19, 38, 0.12);
+  --shadow-md: 0 12px 32px -14px rgba(36, 26, 86, 0.4);
+  --shadow-lg: 0 40px 90px -40px rgba(36, 26, 86, 0.65);
+
+  --font-display: "Lexend Variable", "Lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Source Sans 3 Variable", "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --wrap: 1120px;
+  --gutter: clamp(20px, 4vw, 40px);
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur: 260ms;
+}

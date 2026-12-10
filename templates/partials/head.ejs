@@ -1,0 +1,29 @@
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= title %></title>
+  <meta name="description" content="<%= description %>" />
+  <meta name="theme-color" content="#241A56" />
+  <link rel="icon" type="image/png" href="/images/favicon.png" />
+  <link rel="apple-touch-icon" href="/images/favicon.png" />
+<% if (canonical) { -%>
+  <link rel="canonical" href="<%= canonical %>" />
+<% } -%>
+<% if (noindex) { -%>
+  <meta name="robots" content="noindex, follow" />
+<% } -%>
+<% alternates.forEach(function (alt) { -%>
+  <link rel="alternate" hreflang="<%= alt.hreflang %>" href="<%= alt.href %>" />
+<% }); -%>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Fake GPS" />
+  <meta property="og:title" content="<%= title %>" />
+  <meta property="og:description" content="<%= description %>" />
+<% if (canonical) { -%>
+  <meta property="og:url" content="<%= canonical %>" />
+<% } -%>
+<% if (ogLocale) { -%>
+  <meta property="og:locale" content="<%= ogLocale %>" />
+<% } -%>
+  <meta property="og:image" content="<%= siteUrl %>/images/Screenshot_1.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="module" src="/src/<%= entry %>.ts"></script>

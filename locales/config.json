@@ -1,0 +1,11 @@
+{
+  "siteUrl": "https://fake-gps.onrender.com",
+  "defaultLocale": "es",
+  "locales": [
+    "es",
+    "en"
+  ],
+  "playStoreUrl": "https://play.google.com/store/apps/details?id=com.ccervantesb.fakegps",
+  "email": "ccervantesb.dev@gmail.com",
+  "year": 2026
+}

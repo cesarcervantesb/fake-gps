@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="<%= locale %>">
+<head>
+<%- include('partials/head') %>
+</head>
+<body class="page-legal">
+  <a class="skip-link" href="#main"><%= t('a11y.skip') %></a>
+
+<%- include('partials/header') %>
+
+  <main id="main" class="legal">
+    <div class="wrap legal-wrap not-found">
+      <p class="not-found-code">404</p>
+      <h1><%= t('not_found.title') %></h1>
+      <p><%= t('not_found.text') %></p>
+      <a class="btn" href="<%= homeHref %>"><%= t('not_found.back') %></a>
+    </div>
+  </main>
+
+<%- include('partials/footer') %>
+</body>
+</html>

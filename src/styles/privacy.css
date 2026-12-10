@@ -1,0 +1,118 @@
+/* ---------- Legal pages / 404 ---------- */
+
+.page-legal .site-header {
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 1px 0 var(--border);
+}
+
+.page-legal .lang {
+  background: var(--surface-2);
+}
+
+.page-legal .lang-option.is-active {
+  background: var(--brand);
+  color: #fff;
+}
+
+.page-legal .brand img {
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.legal {
+  padding: clamp(36px, 5vw, 64px) 0 clamp(64px, 8vw, 104px);
+}
+
+.legal-wrap {
+  max-width: 760px;
+}
+
+.legal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: clamp(22px, 3vw, 30px);
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.legal-back:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal h1 {
+  color: var(--brand);
+  font-size: clamp(1.9rem, 4.2vw, 2.6rem);
+}
+
+.legal-updated {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.legal section {
+  margin-top: clamp(28px, 3.5vw, 36px);
+}
+
+.legal h2 {
+  margin-bottom: 10px;
+  color: var(--brand);
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+}
+
+.legal p {
+  margin-bottom: 12px;
+  color: var(--text-soft);
+  font-size: 1.03rem;
+  line-height: 1.72;
+}
+
+.legal ul {
+  margin-bottom: 12px;
+  color: var(--text-soft);
+  font-size: 1.03rem;
+  line-height: 1.72;
+}
+
+.legal li + li {
+  margin-top: 6px;
+}
+
+.legal strong {
+  color: var(--text);
+}
+
+.legal-mail {
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--brand-300);
+}
+
+.legal-mail:hover {
+  border-bottom-color: var(--brand);
+}
+
+.not-found {
+  max-width: 620px;
+  padding-top: clamp(24px, 6vw, 64px);
+  text-align: center;
+}
+
+.not-found .not-found-code {
+  margin-bottom: 8px;
+  color: var(--brand-600);
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 10vw, 6rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.not-found .btn {
+  margin-top: 26px;
+}

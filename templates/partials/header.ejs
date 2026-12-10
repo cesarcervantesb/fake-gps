@@ -1,0 +1,22 @@
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="<%= homeHref %>">
+      <img src="/images/favicon.png" alt="" width="32" height="32" decoding="async" />
+      <span>Fake GPS</span>
+    </a>
+
+<% if (typeof showNav !== "undefined" && showNav) { -%>
+    <nav class="site-nav" aria-label="<%= t('nav.features') %>">
+      <a href="#features"><%= t('nav.features') %></a>
+      <a href="#gallery"><%= t('nav.gallery') %></a>
+    </nav>
+<% } else { -%>
+    <span class="site-nav-spacer" aria-hidden="true"></span>
+<% } -%>
+
+    <div class="lang" role="group" aria-label="<%= t('lang.label') %>" data-lang-switch>
+      <a class="lang-option<%= locale === 'es' ? ' is-active' : '' %>" href="<%= switchEs %>" hreflang="es" lang="es" title="<%= t('lang.es') %>"<%= locale === 'es' ? ' aria-current="true"' : '' %>>ES</a>
+      <a class="lang-option<%= locale === 'en' ? ' is-active' : '' %>" href="<%= switchEn %>" hreflang="en" lang="en" title="<%= t('lang.en') %>"<%= locale === 'en' ? ' aria-current="true"' : '' %>>EN</a>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="<%= locale %>">
+<head>
+<%- include('partials/head') %>
+</head>
+<body>
+  <a class="skip-link" href="#main"><%= t('a11y.skip') %></a>
+
+<%- include('partials/header', { showNav: true }) %>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-grid-lines" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <h1 class="hero-title"><%= t('hero.title') %></h1>
+          <p class="hero-tagline"><%= t('hero.tagline') %></p>
+          <a class="play-badge" href="<%= playStoreUrl %>" target="_blank" rel="noopener">
+            <img src="/images/googleplay-button.png" alt="<%= t('hero.badge_alt') %>" width="200" height="60" fetchpriority="high" decoding="async" />
+          </a>
+        </div>
+        <div class="hero-media">
+          <div class="phone">
+            <picture>
+              <source srcset="/images/Screenshot_1.webp" type="image/webp" />
+              <img src="/images/Screenshot_1.png" alt="<%= t('gallery.alt_1') %>" width="1080" height="2424" fetchpriority="high" decoding="async" />
+            </picture>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features" id="features">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <h2><%= t('features.heading') %></h2>
+          <p><%= t('features.description') %></p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card" data-reveal>
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" />
+                <circle cx="12" cy="10" r="2.6" />
+              </svg>
+            </span>
+            <h3><%= t('features.simulated_location') %></h3>
+            <p><%= t('features.simulated_location_desc') %></p>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M12 3 5 6v5.6c0 4.4 2.9 7.6 7 9.4 4.1-1.8 7-5 7-9.4V6l-7-3Z" />
+                <path d="m9 11.9 2.1 2.1L15.4 9.7" />
+              </svg>
+            </span>
+            <h3><%= t('features.privacy_guaranteed') %></h3>
+            <p><%= t('features.privacy_guaranteed_desc') %></p>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <rect x="7" y="2.5" width="10" height="19" rx="2.6" />
+                <path d="M10.6 5.6h2.8" />
+                <path d="m16 14 .7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7.7-1.9Z" />
+              </svg>
+            </span>
+            <h3><%= t('features.modern_interface') %></h3>
+            <p><%= t('features.modern_interface_desc') %></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery" id="gallery">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <h2><%= t('gallery.heading') %></h2>
+          <p><%= t('gallery.description') %></p>
+        </div>
+      </div>
+
+      <div class="gallery-strip" data-gallery>
+        <div class="gallery-track" data-gallery-track>
+<% for (let i = 1; i <= 6; i++) { -%>
+          <button class="shot" type="button" data-shot data-index="<%= i - 1 %>" data-full="/images/Screenshot_<%= i %>.webp" aria-label="<%= t('gallery.open') %>: <%= t('gallery.alt_' + i) %>">
+            <picture>
+              <source srcset="/images/Screenshot_<%= i %>.webp" type="image/webp" />
+              <img src="/images/Screenshot_<%= i %>.png" alt="<%= t('gallery.alt_' + i) %>" width="1080" height="2424" loading="lazy" decoding="async" />
+            </picture>
+          </button>
+<% } -%>
+        </div>
+        <p class="gallery-hint"><%= t('gallery.hint') %></p>
+      </div>
+    </section>
+
+    <section class="section privacy-band">
+      <div class="wrap">
+        <div class="privacy-card" data-reveal>
+          <div class="privacy-copy">
+            <h2><%= t('privacy.heading') %></h2>
+            <p><%= t('privacy.description') %></p>
+          </div>
+          <a class="btn" href="<%= privacyHref %>"><%= t('privacy.link') %></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<%- include('partials/footer') %>
+
+  <dialog class="lightbox" data-lightbox aria-label="<%= t('gallery.heading') %>">
+    <div class="lightbox-inner" data-lightbox-inner>
+      <button class="lightbox-btn lightbox-close" type="button" data-lightbox-close aria-label="<%= t('a11y.close') %>">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" /></svg>
+      </button>
+      <button class="lightbox-btn lightbox-prev" type="button" data-lightbox-prev aria-label="<%= t('a11y.previous') %>">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m14.5 5-7 7 7 7" /></svg>
+      </button>
+      <img class="lightbox-image" data-lightbox-image src="" alt="" width="1080" height="2424" />
+      <button class="lightbox-btn lightbox-next" type="button" data-lightbox-next aria-label="<%= t('a11y.next') %>">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9.5 5 7 7-7 7" /></svg>
+      </button>
+    </div>
+  </dialog>
+</body>
+</html>

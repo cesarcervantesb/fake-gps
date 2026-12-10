@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fake GPS</title>
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="<%= siteUrl %>/es/" />
+  <link rel="icon" type="image/png" href="/images/favicon.png" />
+  <link rel="alternate" hreflang="es" href="<%= siteUrl %>/es/" />
+  <link rel="alternate" hreflang="en" href="<%= siteUrl %>/en/" />
+  <link rel="alternate" hreflang="x-default" href="<%= siteUrl %>/" />
+  <script>
+    (function () {
+      var target = null;
+      try {
+        target = window.localStorage.getItem("fakegps-lang");
+      } catch (error) {
+        target = null;
+      }
+
+      if (target !== "es" && target !== "en") {
+        var languages = navigator.languages && navigator.languages.length
+          ? navigator.languages
+          : [navigator.language || "en"];
+        var prefersSpanish = languages.some(function (language) {
+          return String(language).toLowerCase().indexOf("es") === 0;
+        });
+        target = prefersSpanish ? "es" : "en";
+      }
+
+      window.location.replace("/" + target + "/" + window.location.search + window.location.hash);
+    })();
+  </script>
+</head>
+<body>
+  <p><a href="/es/">Español</a> &middot; <a href="/en/">English</a></p>
+</body>
+</html>

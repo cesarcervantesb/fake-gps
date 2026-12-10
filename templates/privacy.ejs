@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="<%= locale %>">
+<head>
+<%- include('partials/head') %>
+</head>
+<body class="page-legal">
+  <a class="skip-link" href="#main"><%= t('a11y.skip') %></a>
+
+<%- include('partials/header') %>
+
+  <main id="main" class="legal">
+    <div class="wrap legal-wrap">
+      <a class="legal-back" href="<%= homeHref %>">&larr; <%= t('privacy.back_home') %></a>
+      <h1><%= t('privacy_page.heading') %></h1>
+      <p class="legal-updated"><%= t('privacy_page.last_updated') %></p>
+
+      <section>
+        <h2><%= t('privacy_page.section_1_title') %></h2>
+        <p><%= t('privacy_page.section_1_text') %></p>
+      </section>
+
+      <section>
+        <h2><%= t('privacy_page.section_2_title') %></h2>
+        <p><%= t('privacy_page.section_2_text_1') %></p>
+        <p><%= t('privacy_page.section_2_text_2') %></p>
+      </section>
+
+      <section>
+        <h2><%= t('privacy_page.section_3_title') %></h2>
+        <p><%= t('privacy_page.section_3_text_1') %></p>
+        <ul>
+          <li><%= t('privacy_page.section_3_item_1') %></li>
+          <li><%= t('privacy_page.section_3_item_2') %></li>
+        </ul>
+        <p><%= t('privacy_page.section_3_text_2') %></p>
+      </section>
+
+      <section>
+        <h2><%= t('privacy_page.section_4_title') %></h2>
+        <p><%= t('privacy_page.section_4_text') %></p>
+      </section>
+
+      <section>
+        <h2><%= t('privacy_page.section_5_title') %></h2>
+        <p><%= t('privacy_page.section_5_text') %></p>
+      </section>
+
+      <section>
+        <h2><%= t('privacy_page.section_6_title') %></h2>
+        <p><%= t('privacy_page.section_6_text') %></p>
+      </section>
+
+      <section>
+        <h2><%= t('privacy_page.section_7_title') %></h2>
+        <p><%= t('privacy_page.section_7_text') %></p>
+      </section>
+
+      <section>
+        <h2><%= t('privacy_page.section_8_title') %></h2>
+        <p><%= t('privacy_page.section_8_text') %></p>
+      </section>
+
+      <section>
+        <h2><%= t('privacy_page.section_9_title') %></h2>
+        <p><%= t('privacy_page.section_9_text') %></p>
+        <p><a class="legal-mail" href="mailto:<%= t('privacy_page.contact_email') %>"><%= t('privacy_page.contact_email') %></a></p>
+      </section>
+    </div>
+  </main>
+
+<%- include('partials/footer') %>
+</body>
+</html>
